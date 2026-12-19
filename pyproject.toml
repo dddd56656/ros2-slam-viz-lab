@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-slam-viz-lab"
+version = "0.1.0"
+description = "Zero-Gazebo pure-Python SLAM, MCL, path planning, and trajectory tracking visualization lab"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "苏炜炜" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.24"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+slamlab = "slamlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["slamlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
